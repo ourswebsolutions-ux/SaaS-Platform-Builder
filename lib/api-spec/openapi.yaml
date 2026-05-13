@@ -3,13 +3,22 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AutoSocial AI API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: businesses
+    description: Business profile operations
+  - name: social-accounts
+    description: Social media account operations
+  - name: posts
+    description: Post operations
+  - name: dashboard
+    description: Dashboard analytics
+
 paths:
   /healthz:
     get:
@@ -24,6 +33,359 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /businesses:
+    get:
+      operationId: listBusinesses
+      tags: [businesses]
+      summary: List all business profiles for the current user
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Business"
+    post:
+      operationId: createBusiness
+      tags: [businesses]
+      summary: Create a new business profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BusinessInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Business"
+
+  /businesses/{id}:
+    get:
+      operationId: getBusiness
+      tags: [businesses]
+      summary: Get a single business profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Business"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateBusiness
+      tags: [businesses]
+      summary: Update a business profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BusinessUpdate"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Business"
+    delete:
+      operationId: deleteBusiness
+      tags: [businesses]
+      summary: Delete a business profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: No content
+
+  /businesses/{id}/generate-posts:
+    post:
+      operationId: generatePosts
+      tags: [businesses]
+      summary: Trigger AI post generation for a business
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Posts generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenerateResult"
+
+  /social-accounts:
+    get:
+      operationId: listSocialAccounts
+      tags: [social-accounts]
+      summary: List all connected social accounts
+      parameters:
+        - name: businessId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SocialAccount"
+    post:
+      operationId: createSocialAccount
+      tags: [social-accounts]
+      summary: Connect a social media account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SocialAccountInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SocialAccount"
+
+  /social-accounts/{id}:
+    delete:
+      operationId: deleteSocialAccount
+      tags: [social-accounts]
+      summary: Disconnect a social media account
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: No content
+
+  /posts:
+    get:
+      operationId: listPosts
+      tags: [posts]
+      summary: List posts with optional filters
+      parameters:
+        - name: businessId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [draft, scheduled, published, failed]
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Post"
+    post:
+      operationId: createPost
+      tags: [posts]
+      summary: Create a new post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+
+  /posts/{id}:
+    get:
+      operationId: getPost
+      tags: [posts]
+      summary: Get a single post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+    patch:
+      operationId: updatePost
+      tags: [posts]
+      summary: Update a post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostUpdate"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+    delete:
+      operationId: deletePost
+      tags: [posts]
+      summary: Delete a post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: No content
+
+  /posts/{id}/publish:
+    post:
+      operationId: publishPost
+      tags: [posts]
+      summary: Manually publish a post now
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Published
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+
+  /posts/{id}/approve:
+    post:
+      operationId: approvePost
+      tags: [posts]
+      summary: Approve a draft post for scheduling
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Approved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get overview analytics stats
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /dashboard/activity:
+    get:
+      operationId: getRecentActivity
+      tags: [dashboard]
+      summary: Get recent post activity feed
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
+  /dashboard/post-stats:
+    get:
+      operationId: getPostStats
+      tags: [dashboard]
+      summary: Get post counts grouped by platform and status
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PostStatGroup"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +396,283 @@ components:
       required:
         - status
 
+    Business:
+      type: object
+      required: [id, userId, companyName, industry, brandTone, postFrequency, createdAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        companyName:
+          type: string
+        website:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        industry:
+          type: string
+        brandTone:
+          type: string
+          enum: [formal, casual, professional]
+        postTypes:
+          type: array
+          items:
+            type: string
+        postFrequency:
+          type: string
+          enum: [every6hours, daily, weekly, custom]
+        customFrequencyHours:
+          type: ["integer", "null"]
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+
+    BusinessInput:
+      type: object
+      required: [companyName, industry, brandTone, postFrequency]
+      properties:
+        companyName:
+          type: string
+          minLength: 1
+        website:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        logoUrl:
+          type: string
+        industry:
+          type: string
+        brandTone:
+          type: string
+          enum: [formal, casual, professional]
+        postTypes:
+          type: array
+          items:
+            type: string
+        postFrequency:
+          type: string
+          enum: [every6hours, daily, weekly, custom]
+        customFrequencyHours:
+          type: integer
+
+    BusinessUpdate:
+      type: object
+      properties:
+        companyName:
+          type: string
+        website:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        logoUrl:
+          type: string
+        industry:
+          type: string
+        brandTone:
+          type: string
+          enum: [formal, casual, professional]
+        postTypes:
+          type: array
+          items:
+            type: string
+        postFrequency:
+          type: string
+          enum: [every6hours, daily, weekly, custom]
+        customFrequencyHours:
+          type: integer
+        isActive:
+          type: boolean
+
+    SocialAccount:
+      type: object
+      required: [id, userId, businessId, platform, accountName, createdAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        businessId:
+          type: integer
+        platform:
+          type: string
+          enum: [linkedin, facebook]
+        accountName:
+          type: string
+        accountId:
+          type: string
+        pageId:
+          type: ["string", "null"]
+        pageName:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+
+    SocialAccountInput:
+      type: object
+      required: [businessId, platform, accountName, accountId, accessToken]
+      properties:
+        businessId:
+          type: integer
+        platform:
+          type: string
+          enum: [linkedin, facebook]
+        accountName:
+          type: string
+        accountId:
+          type: string
+        accessToken:
+          type: string
+        pageId:
+          type: string
+        pageName:
+          type: string
+
+    Post:
+      type: object
+      required: [id, businessId, userId, platform, content, status, postType, createdAt]
+      properties:
+        id:
+          type: integer
+        businessId:
+          type: integer
+        userId:
+          type: string
+        socialAccountId:
+          type: ["integer", "null"]
+        platform:
+          type: string
+          enum: [linkedin, facebook]
+        content:
+          type: string
+        hashtags:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [draft, scheduled, published, failed]
+        postType:
+          type: string
+          enum: [hiring, service_promotion, offer, educational, testimonial]
+        scheduledAt:
+          type: ["string", "null"]
+        publishedAt:
+          type: ["string", "null"]
+        errorMessage:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    PostInput:
+      type: object
+      required: [businessId, platform, content, postType]
+      properties:
+        businessId:
+          type: integer
+        socialAccountId:
+          type: integer
+        platform:
+          type: string
+          enum: [linkedin, facebook]
+        content:
+          type: string
+        hashtags:
+          type: string
+        imageUrl:
+          type: string
+        postType:
+          type: string
+          enum: [hiring, service_promotion, offer, educational, testimonial]
+        scheduledAt:
+          type: string
+
+    PostUpdate:
+      type: object
+      properties:
+        content:
+          type: string
+        hashtags:
+          type: string
+        imageUrl:
+          type: string
+        status:
+          type: string
+          enum: [draft, scheduled, published, failed]
+        scheduledAt:
+          type: string
+
+    GenerateResult:
+      type: object
+      required: [generated, message]
+      properties:
+        generated:
+          type: integer
+        message:
+          type: string
+        posts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Post"
+
+    DashboardStats:
+      type: object
+      required: [totalBusinesses, totalPosts, publishedPosts, scheduledPosts, failedPosts, draftPosts, connectedAccounts, successRate]
+      properties:
+        totalBusinesses:
+          type: integer
+        totalPosts:
+          type: integer
+        publishedPosts:
+          type: integer
+        scheduledPosts:
+          type: integer
+        failedPosts:
+          type: integer
+        draftPosts:
+          type: integer
+        connectedAccounts:
+          type: integer
+        successRate:
+          type: number
+
+    ActivityItem:
+      type: object
+      required: [id, type, message, platform, status, createdAt]
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        message:
+          type: string
+        platform:
+          type: string
+        status:
+          type: string
+        businessName:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    PostStatGroup:
+      type: object
+      required: [platform, status, count]
+      properties:
+        platform:
+          type: string
+        status:
+          type: string
+        count:
+          type: integer

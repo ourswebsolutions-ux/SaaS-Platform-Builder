@@ -1,0 +1,154 @@
+Build a production-ready multi-tenant SaaS platform called "AutoSocial AI".
+
+This platform is an AI-powered social media automation system that allows businesses to onboard, configure their brand, and automatically generate and publish content to LinkedIn and Facebook.
+
+## CORE OBJECTIVE
+Create a scalable SaaS where users:
+- Sign up and create an account
+- Connect their LinkedIn and Facebook pages using OAuth
+- Enter business details
+- Select content types and posting frequency
+- Let AI automatically generate posts + images + schedule and publish them
+
+---
+
+## TECH STACK REQUIREMENTS
+- Frontend: Next.js (latest App Router)
+- Backend: Node.js API routes (or server actions)
+- Database: MongoDB (or Prisma + PostgreSQL if better)
+- Authentication: NextAuth or Clerk
+- Styling: Tailwind CSS
+- Background Jobs: cron-based scheduler or queue system
+- Deployment-ready for Vercel
+
+---
+
+## CORE FEATURES
+
+### 1. Authentication System
+- Email/password login or OAuth
+- Multi-user support
+- Each user has separate workspace
+
+---
+
+### 2. Business Onboarding Form
+Collect:
+- Company name
+- Website
+- Email
+- Phone number
+- Logo upload
+- Industry / niche
+- Brand tone (formal, casual, professional)
+- Post types selection:
+  - Hiring posts
+  - Service promotion
+  - Offers/discounts
+  - Educational content
+  - Testimonials
+- Posting frequency:
+  - Every 6 hours / daily / weekly / custom time
+
+---
+
+### 3. Social Media Integration
+- LinkedIn OAuth login (pages + profile posting)
+- Facebook Graph API integration (pages posting)
+- Store and securely encrypt access tokens
+- Allow multiple accounts per user
+
+---
+
+### 4. AI Content Engine
+Use an AI API (Gemini or OpenAI) to:
+- Generate post captions based on business data
+- Generate hashtags automatically
+- Ensure no repeated content
+- Follow brand tone
+- Generate multiple variations
+
+---
+
+### 5. AI Image Generator Module
+- Generate image prompts based on post content
+- Integrate with an image generation API (Stable Diffusion / FLUX / similar)
+- Save images to Cloud storage (like Cloudinary)
+- Attach image to social posts
+
+---
+
+### 6. Scheduling System
+- Cron-based job system
+- Automatically fetch all users and scheduled posts
+- Respect user-defined time intervals
+- Ensure randomization of posts
+- Avoid duplicate posts
+
+---
+
+### 7. Auto Posting Engine
+- Post content to LinkedIn using official API
+- Post content to Facebook Pages using Graph API
+- Support text + image posts
+- Log success/failure status
+
+---
+
+### 8. Dashboard UI
+Create a modern SaaS dashboard with:
+- Overview analytics (posts sent, success rate)
+- Create new business profile
+- Manage connected accounts
+- View scheduled posts
+- View post history
+- Button to manually trigger post generation
+- Clean modern UI like SaaS products (Stripe, Vercel style)
+
+---
+
+### 9. Multi-Tenant Architecture
+- Each user data is isolated
+- Each business profile is independent
+- Each account has separate tokens and schedules
+
+---
+
+### 10. Security Requirements
+- Never store passwords from social platforms
+- Encrypt all tokens
+- Use environment variables for API keys
+- Protect API routes
+
+---
+
+## AI LOGIC RULES
+- AI must generate unique posts every time
+- No repeated content for same business
+- Mix educational, promotional, and engagement posts
+- Use trending hashtags
+- Maintain brand tone consistency
+
+---
+
+## OPTIONAL ADVANCED FEATURES
+- Post approval system before publishing
+- Analytics dashboard (engagement tracking)
+- A/B testing of posts
+- Team collaboration
+- Subscription billing system (Stripe integration)
+
+---
+
+## OUTPUT EXPECTATION
+Generate:
+- Full Next.js project structure
+- Working frontend dashboard
+- Backend API routes
+- Database schema
+- Authentication system
+- Sample AI integration code
+- Scheduling logic
+- Basic working MVP that can run immediately
+
+The goal is to create a scalable SaaS product similar to Buffer or Hootsuite but powered by AI automation.
